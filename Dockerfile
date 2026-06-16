@@ -1,0 +1,21 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copy lock files and install dependencies
+COPY package*.json ./
+RUN npm install
+
+# Copy application source
+COPY . .
+
+# Build Next.js application
+RUN npm run build
+
+EXPOSE 3000
+
+ENV PORT=3000
+ENV HOSTNAME="0.0.0.0"
+
+# Start Next.js server
+CMD ["npm", "run", "start"]
